@@ -1,0 +1,1 @@
+Talk about project structure. What scripts are in which folders, and their uses 
