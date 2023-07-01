@@ -98,5 +98,38 @@ An example of these tables are detailed below
 
 ![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/c4a1b76e-3b68-4491-b155-e7e25123b046)
 
+# 4. Implementation of Slowly Changing Dimensions 
+
+Slowly changing dimensions are dimensions which change overtime. 
+
+A brief explanation of this concept can be found here: 
+
+[SCD - Slowly Changing Dimension in Data Warehouse](https://www.youtube.com/watch?v=vOYSVTSYvW8&pp=ygUac2xvd2x5IGNoYW5naW5nIGRpbWVuc2lvbnM%3D)
+
+This will be useful to implement for when current values within the table change. 
+
+For instance a user could change their legal name or a product could change its weight. 
+
+These values will need to be updated within the warehouse accordingly, and this can be done without dropping and recreating the table. 
+
+There are three types of slowly changing dimensions. 
+- Type 1 : Overwrite 
+- Type 2 : Preserve the history
+- Type 3 : Preserve partial history 
+
+For this case, a type 1 SCD is not preferred as keeping the history will be good for comparative reporting
+
+A type 3 SCD is not favoured as it preserves limited history, and will create issues with scaling the data. 
+
+Therefore, a type 2 SCD is favoured as it keeps the history, and works with the use case. 
+
+An example of a type 2 SCD is shown below. 
+
+![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/ffeace08-4122-480d-ab60-2e90a6c9ef03)
 
 
+# 5. Further Ingestion of new data 
+
+Currently, the data ingested into the warehouse is static, and does not change with time. 
+
+After implementing the above changes, ingestion of new data from the source systems will be tested to test the efficiency, and stability of the warehouse. 
