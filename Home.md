@@ -57,5 +57,5 @@ From which after the ETL process has completed, relationships amongst tables wil
 
 ## The Data Model 
 Below is the latest design of the of the data model for Clear Pivot
-![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/07a99976-67bf-4f2f-8b92-c80ad4a46afd)
+![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/7783be8f-c676-4b46-af31-ea8a2c140aa3)
 
