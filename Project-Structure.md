@@ -9,6 +9,8 @@ The folder structure is defined as follows:
 |   ├── __init__.py 
 |   ├── Backups 
 |   ├── credentials 
+        ├── db_creds_template.yaml
+        ├── rds_creds_template.yaml
 |   └── database_scripts
 |       ├── __init__.py
 |       ├── currency_rate_extractor.py 
