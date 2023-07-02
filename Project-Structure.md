@@ -3,7 +3,54 @@ This page concerns the folder structure of this project, and what is inside each
 
 The folder structure is defined as follows: 
 
-**FOLDER STRUCTURE IMAGE PLACEHOLDER** 
+````
+.
+|__MultiRelational_Database 
+|   ├── __init__.py 
+|   ├── Backups 
+|   ├── credentials 
+|   └── database_scripts
+|       ├── __init__.py
+|       ├── currency_rate_extractor.py 
+|       ├── data_cleaning.py 
+|       ├── data_extraction.py 
+|       ├── database_utils.py 
+|       ├── file_handler.py 
+|       ├── main.py 
+|       └── sql_transformations.py 
+|
+|    └── logs 
+|        ├── currency_rate_extractor.log
+|        ├── data_cleaning.log 
+|        ├── data_extraction.log
+|        ├── database_utils.log
+|        ├── main.log
+|        └── sql_transformations.log
+|
+|    └── sales_data
+|        ├── data_models 
+|        ├── DDL
+|        ├── Debugging
+|        ├── DML 
+|        ├── Tables 
+|        ├── Views 
+|
+|    └── source_data_files 
+|        ├── country_data.json 
+|        ├── currency_code_mapping.txt
+|        └── currency_conversions.csv
+|    
+|    └── test_results 
+|    └── testing 
+|         ├── __init__.py
+|         ├── test_currency_rate_extraction.py 
+|         ├── test_data_cleaning.py 
+|         ├── test_database_utils.py 
+|         ├── test_data_extraction.py 
+|         ├── test_suite.py 
+
+`````````
+
 
 This page will only provide an overview of the contents; with some brief descriptions of how each file is used where applicable. 
 
@@ -39,21 +86,54 @@ This folder consists of the following scripts
 - main.py 
 - sql_transformations.py 
 
+![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/f2ca064c-571d-4ad5-8ddb-f2efbe62ee10)
+
 ## currency_rate_extraction.py 
+This python script extracts table data from a currency conversion website using Selenium's Webdriver. 
+Data from this extraction is saved within a .csv file called **currency_conversions.csv**. 
+
+This file name can be modified. Please see the **Code Structure and Architecture** section for more information. 
 
 ## data_cleaning.py 
+This python script is responsible for cleaning and uploading pandas dataframes to the users' datastore.
+ 
+This is where land tables are loaded as well as the creation of the facts and dimension tables which make up the database model. 
 
 ## data_extraction.py 
 
+This python script is responsible for extracting data from the various source systems. 
+
+Source systems extracted from are: 
+
+- AWS S3 bucket .csv data 
+- AWS S3 bucket .json data 
+- AWS RDS 
+- local .json data
+
 ## database_utils.py 
+This python script is responsible for connections to databases.
+ 
+This file reads in a .yaml file and establishes a connection to the database it is associated to. 
+
+Currently, only .yaml / .yml files are supported. Other types of files will result in an exception. 
 
 ## file_handler.py 
+This python script contains a function, which aims to get the absolute file path of each of the source_data_files 
+and credentials files. 
+
+This function is imported into the following scripts 
+
+- data_extraction.py 
+- database-utils.py 
+- data_cleaning.py 
+- sql_transformations.py 
+- currency_rate_extraction.py 
 
 ## main.py 
+A python script which runs the main ETL process. 
 
 ## sql_transformations.py 
-
-
+A python script which runs SQL scripts which apply the necessary creations of the STAR Schema model of the database. 
 
 # logs 
 A directory which is created when any of the python scripts within the **database_scripts** directory are run. 
@@ -188,5 +268,29 @@ This file is always updated when either:
 A directory containing test results from run the test_suite.py script from the testing folder. 
 The results are .html files, which are output to their own directories sorted by a timestamp. 
 
-# testing 
+# testing
+This directory contains unittest scripts for the database_scripts. 
 
+The directory contains the following: 
+
+- test_currency_rate_extraction.py
+- test_data_cleaning.py 
+- test_data_extraction.py 
+- test_database_utils.py 
+- test_suite.py 
+
+Where each of the test_ scripts are unittest scripts for python scripts within the database_scripts directory. 
+
+Where 
+| Test Script | Python Script |
+| ----------- | ------------- | 
+| test_currency_rate_extraction.py | currency_rate_extraction.py |   
+| test_data_cleaning.py | data_cleaning.py |
+| test_data_extraction.py | data_extraction.py | 
+| test_database_utils.py | database_utils.py | 
+
+
+Each of these scripts are run within the **test_suite.py** script. 
+
+## test_suite.py
+A python script which runs each of the unittest scripts and outputs the files into the test_results directory under a timestamp which represents the current date of when it was run. 
