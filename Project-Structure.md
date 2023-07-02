@@ -1,5 +1,14 @@
-Talk about project structure. What scripts are in which folders, and their uses 
-# Overview 
+# Overview
+This page concerns the folder structure of this project, and what is inside each of the main folder directories listed within this project. 
+
+The folder structure is defined as follows: 
+
+**FOLDER STRUCTURE IMAGE PLACEHOLDER** 
+
+This page will only provide an overview of the contents; with some brief descriptions of how each file is used where applicable. 
+
+For a more in-depth look of how the python scripts and code works, please view the **Code Structure and Architecture** page. 
+ 
 
 # Backups 
 A directory containing backup files for the sales_data database. 
@@ -30,9 +39,48 @@ This folder consists of the following scripts
 - main.py 
 - sql_transformations.py 
 
+## currency_rate_extraction.py 
+
+## data_cleaning.py 
+
+## data_extraction.py 
+
+## database_utils.py 
+
+## file_handler.py 
+
+## main.py 
+
+## sql_transformations.py 
+
 
 
 # logs 
+A directory which is created when any of the python scripts within the **database_scripts** directory are run. 
+
+These contain information on the processes which take place for each of the python scripts. 
+
+The log files within the directory are as follows: 
+- currency_rate_extractor.log
+- data_cleaning.log
+- data_extraction.log 
+- database_utils.log 
+- main.log
+- sql_transformations.log
+
+![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/75e8db11-81b3-42ec-8fc1-525f13bffaf6)
+
+
+Upon cloning the repository, there will be no logs directory, however, it is created when any of the python scripts are run. 
+
+Log files are not uploaded to the remote git repository
+
+The log files are defined in the first few lines of each of the database_scripts. 
+
+Using data_extraction.py as an example: 
+
+![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/d7387c37-9d03-498a-b462-c78ab953467a)
+
 
 # sales_data
 Below is a diagram showing the contents of the sales_data folder 
@@ -117,7 +165,6 @@ A .json file which contains data for countries, their currency codes and their r
 When loading the .json file into python, ensure that UTF-8 encoding is enabled or an exception will be raised. 
 
 An example record is shown below 
-
 
 ![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/0978814f-6ed7-49fd-aac0-254aefff667d)
 
