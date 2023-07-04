@@ -14,5 +14,7 @@ When making changes, ensure all unittests pass before uploading.
 This can be verified by running the [test_suite.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#test_suitepy) script after making the necessary changes. 
 New test cases may be added or adjusted depending on the change.
 
+The results of the [test_suite.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#test_suitepy) script are placed inside the [test_results](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#test_results) directory, with a timestamp. 
+
 
 
