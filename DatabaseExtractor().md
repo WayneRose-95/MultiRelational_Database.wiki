@@ -25,12 +25,13 @@ This class contains the following methods
 - [parse_s3_url_json](#parse_s3_url_json)
 - [_is_valid_url](#_is_valid_url)
 
-## list_db_tables
-### Parameters 
-config_file_name : str 
+# list_db_tables
+## Parameters 
+config_file_name : str
+ 
 The file pathway to the configuration file 
 
-### Explanation 
+## Explanation 
 This method reads in a .yaml configuration file to connect to a database. 
 Afterwards, it get a list of all of the tables names present within the database to extract data from. 
 
@@ -44,16 +45,18 @@ list_of_tables = extractor.list_db_tables("config.yaml")
 
 ```
 
-## read_rds_table
-### Parameters 
+# read_rds_table
+## Parameters 
 
 table_name : str 
+
 The name of the table from the source database 
 
 config_file_name : str 
+
 The file pathway to the name of the .yaml configuration file 
 
-### Explanation 
+## Explanation 
 This method reads in a table from a database into a pandas DataFrame  by using a .yaml file as a configuration file in order to connect to the source database. 
 
 When calling this method, the instance of the DatabaseConnector method is used to initialise the database connection, 
@@ -65,7 +68,7 @@ The DataFrame is then returned.
 
 However, should the connection query fail due to an OperationalError, table will not be read, and an exception will be raised. 
 
-### Example Usage 
+## Example Usage 
 
 ```
 extractor = DatabaseExtractor() 
@@ -76,13 +79,13 @@ df = extractor.read_rds_table(
 ```
 
 
-## retrieve_pdf_data
+# retrieve_pdf_data
 
-### Parameters
+## Parameters
 link_to_pdf : str 
 The the link to the pdf file 
 
-### Explanation 
+## Explanation 
 
 This method reads in a link to a pdf file and then returns a pandas DataFrame. 
 
@@ -99,7 +102,7 @@ After which, the index will be reset, and the combined DataFrame will be returne
 If a pdf table cannot be found within the pdf link, the user will be shown the message "No tables found in PDF" 
 from which an empty pandas DataFrame will be returned. 
 
-### Example Usage 
+## Example Usage 
 
 ```
 extractor = DatabaseExtractor() 
@@ -109,13 +112,14 @@ df = extractor.read_pdf_data(
 )
 ```
 
-## read_s3_bucket_to_dataframe 
+# read_s3_bucket_to_dataframe 
 
 ### Parameters 
 s3_url
+
 the url of the s3_bucket hosted on AWS
 
-### Explanation 
+## Explanation 
 The method checks if the s3_url is valid by calling the [_validate_s3_url](#_validate_s3_url) method. 
 
 If the validation fails, then a ValueError will be raised. 
@@ -126,7 +130,7 @@ Afterwards, the .csv file will be read into a pandas dataframe.
 
 If there any issues, an Exception will be raised. 
 
-### Example Usage
+## Example Usage
 
 ```
 extractor  = DatabaseExtractor() 
@@ -137,13 +141,14 @@ extractor.read_s3_bucket_into_dataframe(
 ```
 
 
-## _validate_s3_url
+# _validate_s3_url
 
-### Parameters 
+## Parameters 
 s3_url : str 
+
 The url to the s3_bucket 
 
-### Explanation 
+## Explanation 
 This method uses a regex pattern to validate the s3_url pattern. 
 
 The method will return True if the url passed into the method matches the regex pattern, False if it does not. 
@@ -171,19 +176,20 @@ True
 False
 ```
 
-## _parse_s3_url 
+# _parse_s3_url 
 
-### Parameters 
+## Parameters 
 s3_url 
+
 The url to the s3 bucket. 
 
-### Explanation 
+## Explanation 
 
 This method takes in the url for an s3_bucket, splits its url and extracts the bucket name and key from said s3_bucket. 
 
 Upon completion, the method returns the bucket_name and key as a Tuple. 
 
-### Example Usage 
+## Example Usage 
 
 ```
 extractor = DatabaseExtractor() 
@@ -201,14 +207,15 @@ data-usage-public
 test.csv
 ```
 
-## read_json_local 
+# read_json_local 
 
-### Parameters 
+## Parameters 
 
 file_pathway 
+
 The file_pathway to the .json file 
 
-### Explanation 
+## Explanation 
 
 This method takes in a file_pathway to a .json file and returns the outputs of said .json file as a Pandas DataFrame. 
 
@@ -216,7 +223,7 @@ Currently, it is used to read in the country_data.json file as a Pandas DataFram
 
 Should the code run into any problems, an Exception will be raised, with a suggestion to check the file_pathway. 
 
-### Example Usage 
+## Example Usage 
 
 ```
 extractor = DatabaseExtractor() 
@@ -225,25 +232,30 @@ df = extractor.read_json_local("country_data.json")
 
 ```
 
-## extract_currency_conversion_data
+# extract_currency_conversion_data
 
-### Parameters 
+## Parameters 
 page_url : str 
+
 The url of the website
 
 table_body_xpath : str 
+
 The xpath which represents the web element of table body (tbody) element. 
 
 timestamp_xpath : str 
+
 The xpath which represents the web element for the timestamp of the what is on the website. 
 
 data_headers : list 
+
 A list of headers for the .csv file 
 
 file_name : str 
+
 The name of the file which will be exported to a .csv file. 
 
-### Explanation 
+## Explanation 
 This method is designed to extract table data from a webiste using Selenium's Webdriver. 
 
 This is done by creating an instance of the CurrencyRateExtractor() class from the currency_rate_extractor.py script
@@ -255,7 +267,7 @@ After exporting the file into a .csv, the method returns the raw_data as a dataf
 The method will raise an exception if it is unable to extract the information from the website.  
 
 
-### Example Usage 
+## Example Usage 
 
 ```
 extractor = DatabaseExtractor() 
@@ -270,19 +282,20 @@ dataframe, timestamp = extractor.extract_currency_conversion_data(
 
 ```
  
-## read_json_from_s3
+# read_json_from_s3
 This method is designed to read in a .json file into a pandas DataFrame from an s3 bucket. 
 
-### Parameters 
+## Parameters 
 bucket_url : str
+
 The url to the s3_bucket hosted on AWS. 
 
-### Explanation 
+## Explanation 
 The method validates the s3_url first before reading the .json file into a pandas DataFrame object. 
 
 An exception will be raised if there is an error retrieving data from the s3_bucket.  
 
-### Example Usage
+## Example Usage
 
 ```
 extractor = DatabaseExtractor() 
@@ -293,13 +306,14 @@ test_data = extractor.read_json_from_s3(
 
 ```
 
-## read_s3_url_json 
+# read_s3_url_json 
 
-### Parameters 
+## Parameters 
 url : str 
+
 A link to the url of the s3_bucket hosted on AWS 
 
-### Explanation 
+## Explanation 
 A method which parses an s3_url, and returns the name of the bucket and the key of the bucket. 
 
 The method uses a regex pattern to validate the s3_url. 
@@ -308,7 +322,7 @@ If the url is valid, then the method will return the name of the bucket and the 
 
 Else, it will set the name of the bucket and the keys of the bucket to None and return them as a Tuple. 
 
-### Example Usage
+## Example Usage
 
 ```
 extractor = DatabaseExtractor() 
@@ -334,16 +348,17 @@ Output
 
 
 
-## _is_valid_url
+# _is_valid_url
 
 A private method, which validates if a url is a valid url. 
 
-### Parameters 
+## Parameters 
 
 url : str
+
 The url to the site passed as a string.
 
-### Explanation
+## Explanation
  
 This method returns the scheme and the netloc of the url, which are strings representing the url. 
 
@@ -351,7 +366,7 @@ If both variables return non-empty strings, then the method will return True.
 
 However, if either string is empty, then the method will return False. 
 
-### Example usage 
+## Example usage 
 
 ```
 extractor = DatabaseExtractor() 
