@@ -14,16 +14,16 @@ extractor = DatabaseExtractor()
 This class contains the following methods 
 
 - [list_db_tables](#list_db_tables) 
-- read_rds_table 
-- retrieve_pdf_data
-- read_s3_bucket_to_dataframe
-- _validate_s3_url
-- _parse_s3_url
-- read_json_local
-- extract_currency_conversion_data
-- read_json_from_s3
-- parse_s3_url_json
-- _is_valid_url
+- [read_rds_table](#read_rds_table) 
+- [retrieve_pdf_data](#retrieve_pdf_data)
+- [read_s3_bucket_to_dataframe](#read_s3_bucket_to_dataframe)
+- [_validate_s3_url](#_validate_s3_url)
+- [_parse_s3_url](#_parse_s3_url)
+- [read_json_local](#read_json_local)
+- [extract_currency_conversion_data](#extract_currency_conversion_data)
+- [read_json_from_s3](#read_json_from_s3)
+- [parse_s3_url_json](#parse_s3_url_json)
+- [_is_valid_url](#_is_valid_url)
 
 ## list_db_tables
 ### Parameters 
