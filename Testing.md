@@ -1,0 +1,18 @@
+# Approach to Testing 
+Unittests have been written by Python's Unittest module 
+
+Below is a table showing the unittest script name, the test module, what module is being tested, and where it is used. 
+
+| Test Script | Test Module |Python Module | Where Python Module is Used |
+| ----------- | ---------- | ------------- | ------------- |
+| test_currency_rate_extraction.py |TestCurrencyRateExtraction | CurrencyRateExtractor | currency_rate_extraction.py | 
+| test_data_cleaning.py | TestDataCleaning | DataCleaning  | data_cleaning.py |
+| test_data_extraction.py |TestDatabaseExtraction | DatabaseExtractor | data_extraction.py | 
+| test_database_utils.py | TestDatabaseConnector | DatabaseConnector | database_utils.py |
+
+When making changes, ensure all unittests pass before uploading. 
+This can be verified by running the [test_suite.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#test_suitepy) script after making the necessary changes. 
+New test cases may be added or adjusted depending on the change.
+
+
+
