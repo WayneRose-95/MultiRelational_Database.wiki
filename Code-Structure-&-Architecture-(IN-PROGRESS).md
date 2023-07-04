@@ -2,6 +2,8 @@
 
 Information Regarding the various classes and files within the source code and how they are used
 
+**Addition of Diagram Showing Full Architecture of Project** 
+
 # database_scripts directory
 Contains the main python scripts, which perform database operations. 
 
