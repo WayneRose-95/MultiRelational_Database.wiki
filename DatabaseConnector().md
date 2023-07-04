@@ -1,4 +1,3 @@
-# DatabaseConnector() 
 A class which contains methods which allow for connections to databases, as well as 
 uploading tables to databases. 
 
