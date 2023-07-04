@@ -1,1 +1,0 @@
-Information about the function get_absolute_file_path
