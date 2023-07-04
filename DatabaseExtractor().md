@@ -13,7 +13,7 @@ extractor = DatabaseExtractor()
 
 This class contains the following methods 
 
-- [list_db_tables](list_db_tables) 
+- [list_db_tables](#list_db_tables) 
 - read_rds_table 
 - retrieve_pdf_data
 - read_s3_bucket_to_dataframe
