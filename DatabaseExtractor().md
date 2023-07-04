@@ -1,4 +1,3 @@
-# DatabaseExtractor() 
 This class is responsible for extracting the data from various sources. 
 
 Upon initialisation, the class creates an instance from the [DatabaseConnector](#DatabaseConnector) class from the [database_utils.py](#database_utils.py)script. 
@@ -25,6 +24,41 @@ This class contains the following methods
 - read_json_from_s3
 - parse_s3_url_json
 - _is_valid_url
+
+## read_s3_url_json (url : str) 
+A method which parses an s3_url, and returns the name of the bucket and the key of the bucket. 
+
+The method uses a regex pattern to validate the s3_url. 
+
+If the url is valid, then the method will return the name of the bucket and the key as a Tuple. 
+
+Else, it will set the name of the bucket and the keys of the bucket to None and return them as a Tuple. 
+
+Example usage: 
+
+```
+extractor = DatabaseExtractor() 
+
+valid_url = extractor.parse_s3_url_json(
+    "https://data-usage-public.s3.eu-west-3.amazonaws.com/test_details.json"
+)
+
+invalid_url = extractor.parse_s3_url_json(
+    "This is not a valid URL" 
+)
+print(valid_url) 
+print(invalid_url) 
+```
+
+Output 
+
+```
+("data-usage-public", "test_details.json") 
+(None, None) 
+```
+
+
+
 
 ## _is_valid_url(url : str)
 
