@@ -25,7 +25,34 @@ This class contains the following methods
 - parse_s3_url_json
 - _is_valid_url
 
-## read_s3_url_json (url : str) 
+## read_json_from_s3
+This method is designed to read in a .json file into a pandas DataFrame from an s3 bucket. 
+
+### Parameters 
+bucket_url : str
+The url to the s3_bucket hosted on AWS. 
+
+The method validates the s3_url first before reading the .json file into a pandas DataFrame object. 
+
+An exception will be raised if there is an error retrieving data from the s3_bucket.  
+
+Example usage
+
+```
+extractor = DatabaseExtractor() 
+
+test_data = extractor.read_json_from_s3(
+    "https://data-usage-public.s3.eu-west-3.amazonaws.com/test_details.json"
+)
+
+```
+
+## read_s3_url_json 
+
+Parameters: 
+url : str 
+A link to the url of the s3_bucket hosted on AWS 
+ 
 A method which parses an s3_url, and returns the name of the bucket and the key of the bucket. 
 
 The method uses a regex pattern to validate the s3_url. 
@@ -60,12 +87,15 @@ Output
 
 
 
-## _is_valid_url(url : str)
+## _is_valid_url
 
 A private method, which validates if a url is a valid url. 
 
-Where url = The url to the site passed as a string. 
+### Parameters 
 
+url : str
+The url to the site passed as a string.
+ 
 This method returns the scheme and the netloc of the url, which are strings representing the url. 
 
 If both variables return non-empty strings, then the method will return True. 
