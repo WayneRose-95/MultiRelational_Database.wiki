@@ -29,6 +29,7 @@ This class contains the following methods
 
 ## read_rds_table
 
+
 ## retrieve_pdf_data
 
 ### Parameters
@@ -52,7 +53,15 @@ After which, the index will be reset, and the combined DataFrame will be returne
 If a pdf table cannot be found within the pdf link, the user will be shown the message "No tables found in PDF" 
 from which an empty pandas DataFrame will be returned. 
 
+### Example Usage 
 
+```
+extractor = DatabaseExtractor() 
+
+df = extractor.read_pdf_data(
+"https://data-usage-public.s3.eu-west-2.amazonaws.com/test_details.pdf"
+)
+```
 
 ## read_s3_bucket_to_dataframe 
 
