@@ -1,8 +1,8 @@
 This class is responsible for extracting the data from various sources. 
 
-Upon initialisation, the class creates an instance from the [DatabaseConnector](#DatabaseConnector) class from the [database_utils.py](#database_utils.py) script. 
+Upon initialisation, the class creates an instance from the [DatabaseConnector](https://github.com/WayneRose-95/MultiRelational_Database/wiki/DatabaseConnector()) class from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script. 
 
-This allows for all methods to be used from the database_utils.py script inside the data_extraction.py script. 
+This allows for all methods to be used from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script inside the [data_extraction](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#data_extractionpy) script. 
 
 This class takes no parameters upon being called. 
 As such, it can be called like so
@@ -258,7 +258,7 @@ The name of the file which will be exported to a .csv file.
 ## Explanation 
 This method is designed to extract table data from a webiste using Selenium's Webdriver. 
 
-This is done by creating an instance of the CurrencyRateExtractor() class from the currency_rate_extractor.py script
+This is done by creating an instance of the [CurrencyRateExtractor()](https://github.com/WayneRose-95/MultiRelational_Database/wiki/CurrencyRateExtractor()) class from the currency_rate_extractor.py script
  
 The table data is saved to a file of the users' choice. 
 
