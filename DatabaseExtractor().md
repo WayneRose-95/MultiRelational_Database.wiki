@@ -116,11 +116,11 @@ s3_url
 the url of the s3_bucket hosted on AWS
 
 ### Explanation 
-The method checks if the s3_url is valid by calling the _validate_s3_url method. 
+The method checks if the s3_url is valid by calling the [# _validate_s3_url](_validate_s3_url) method. 
 
 If the validation fails, then a ValueError will be raised. 
 
-If it is successful, then the url will be parsed using the _parse_s3_url method. 
+If it is successful, then the url will be parsed using the [# _parse_s3_url](_parse_s3_url) method. 
 
 Afterwards, the .csv file will be read into a pandas dataframe. 
 
@@ -144,11 +144,11 @@ s3_url : str
 The url to the s3_bucket 
 
 ### Explanation 
-This method uses a regex pattern to validate the s3_url patter. 
+This method uses a regex pattern to validate the s3_url pattern. 
 
 The method will return True if the url passed into the method matches the regex pattern, False if it does not. 
 
-This method is passed into the read_s3_bucket_to_dataframe method to validate the s3_url before parsing it. 
+This method is passed into the [read_s3_bucket_to_dataframe](# read_s3_bucket_to_dataframe) method to validate the s3_url before parsing it. 
 
 Example Usage 
 
