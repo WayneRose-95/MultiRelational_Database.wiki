@@ -32,11 +32,12 @@ This method is designed to read in a .json file into a pandas DataFrame from an 
 bucket_url : str
 The url to the s3_bucket hosted on AWS. 
 
+### Explanation 
 The method validates the s3_url first before reading the .json file into a pandas DataFrame object. 
 
 An exception will be raised if there is an error retrieving data from the s3_bucket.  
 
-Example usage
+### Example Usage
 
 ```
 extractor = DatabaseExtractor() 
@@ -49,10 +50,11 @@ test_data = extractor.read_json_from_s3(
 
 ## read_s3_url_json 
 
-Parameters: 
+### Parameters 
 url : str 
 A link to the url of the s3_bucket hosted on AWS 
- 
+
+### Explanation 
 A method which parses an s3_url, and returns the name of the bucket and the key of the bucket. 
 
 The method uses a regex pattern to validate the s3_url. 
@@ -61,7 +63,7 @@ If the url is valid, then the method will return the name of the bucket and the 
 
 Else, it will set the name of the bucket and the keys of the bucket to None and return them as a Tuple. 
 
-Example usage: 
+### Example Usage
 
 ```
 extractor = DatabaseExtractor() 
@@ -95,6 +97,8 @@ A private method, which validates if a url is a valid url.
 
 url : str
 The url to the site passed as a string.
+
+### Explanation
  
 This method returns the scheme and the netloc of the url, which are strings representing the url. 
 
@@ -102,7 +106,7 @@ If both variables return non-empty strings, then the method will return True.
 
 However, if either string is empty, then the method will return False. 
 
-Example usage: 
+### Example usage 
 
 ```
 extractor = DatabaseExtractor() 
