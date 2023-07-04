@@ -1,6 +1,6 @@
 This class is responsible for extracting the data from various sources. 
 
-Upon initialisation, the class creates an instance from the [DatabaseConnector](#DatabaseConnector) class from the [database_utils.py](#database_utils.py)script. 
+Upon initialisation, the class creates an instance from the [DatabaseConnector](#DatabaseConnector) class from the [database_utils.py](#database_utils.py) script. 
 
 This allows for all methods to be used from the database_utils.py script inside the data_extraction.py script. 
 
