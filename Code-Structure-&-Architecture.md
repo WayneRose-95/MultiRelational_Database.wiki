@@ -24,14 +24,6 @@ Below is a table of each script and the class it contains.
 | database_utils.py | DatabaseConnector | 
 | sql_transformations.py | SQLTransformations | 
 
-## DataCleaning() 
-
-## CurrencyRateExtractor() 
-
-## SQLTransformations
-
-## get_absolute_filepath()
-
 # logs 
 
 Various log files for the following python scripts 
