@@ -15,7 +15,14 @@ This class contains the following methods:
 - initialise_database_connection 
 - upload_to_db 
 
-## read_database_credentials(config_file : yaml)
+# read_database_credentials
+## Parameters 
+
+config_file : yaml 
+
+The file path to where the .yaml file is located. 
+
+## Explanation 
 Reads database credentials from a .yaml file. 
 
 Where config_file =  the file path to the directory where the .yaml file is located. 
@@ -28,7 +35,7 @@ If the pathway to the file cannot be found then a FileNotFoundError will be rais
 
 Else if the user passes in an invalid .yaml file then a YAMLError will be raised.  
 
-Example usage: 
+## Example usage: 
 
 ````
 test.yaml file 
@@ -67,14 +74,17 @@ Output
 
 ````
 
-## create_connection_string(config_file_name)
-Creates a string based on the dictionary returned from the read_database_credentials method. 
+# create_connection_string
 
-Where config_file_name = the file pathway to the config_file. 
+## Parameters
+config_file_name 
+The file pathway to the config_file. 
+
+Creates a string based on the dictionary returned from the read_database_credentials method. 
 
 This method calls the read_database_credentials method, and uses the dictionary returned from it to create a connection string, which opens connections to the database. 
 
-Example usage 
+## Example usage 
 
 ```
 database_connection = DatabaseConnector() 
@@ -101,10 +111,15 @@ Output
 "postgresql+psycopg2://my_user:password123}@localhost:5432/mydb"
 ```
 
-## initialise_database_connection(config_file_name)
-This method is used to establish a connection to the database. 
+# initialise_database_connection(config_file_name)
 
-Where config_file_name = the file pathway to the config_file. 
+## Parameters 
+
+config_file_name
+the file pathway to the config_file. 
+
+## Explanation
+This method is used to establish a connection to the database. 
 
 This method uses the connection string created from the create_connection_string method. 
 
@@ -114,16 +129,24 @@ If the connection is successful, the database_engine will be returned, and the u
 
 If the database connection is unsuccessful, an OperationalError will be raised. 
 
-### upload_to_db(dataframe : pd.DataFrame, connection, table_name : str) 
+
+# upload_to_db
+
+## Parameters 
+dataframe 
+A pandas dataframe object 
+
+connection 
+A database engine object 
+
+table_name : str 
+The name of the table to be uploaded to the database
+
+## Explanation 
+
 This method uploads tables to a datastore. 
 
-Where dataframe = a pandas dataframe 
-      connection = a database engine object 
-      table_name = the name of the table to be uploaded to the database 
-
-Example usage 
-
-
+## Example usage 
 
 ```
 # Variables 
