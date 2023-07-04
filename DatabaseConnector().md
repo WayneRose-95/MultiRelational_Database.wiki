@@ -111,7 +111,7 @@ Output
 "postgresql+psycopg2://my_user:password123}@localhost:5432/mydb"
 ```
 
-# initialise_database_connection(config_file_name)
+# initialise_database_connection
 
 ## Parameters 
 
