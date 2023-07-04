@@ -94,7 +94,7 @@ This folder consists of the following scripts
 This python script extracts table data from a currency conversion website using Selenium's Webdriver. 
 Data from this extraction is saved within a .csv file called **currency_conversions.csv**. 
 
-This file name can be modified. Please see the **Code Structure and Architecture** section for more information. 
+This file name can be modified. Please see the [CurrencyRateExtractor Class](https://github.com/WayneRose-95/MultiRelational_Database/wiki/CurrencyRateExtractor()) section for more information. 
 
 ## data_cleaning.py 
 This python script is responsible for cleaning and uploading pandas dataframes to the users' datastore.
