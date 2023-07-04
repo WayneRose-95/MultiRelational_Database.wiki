@@ -148,7 +148,7 @@ This method uses a regex pattern to validate the s3_url pattern.
 
 The method will return True if the url passed into the method matches the regex pattern, False if it does not. 
 
-This method is passed into the [read_s3_bucket_to_dataframe](# read_s3_bucket_to_dataframe) method to validate the s3_url before parsing it. 
+This method is passed into the [read_s3_bucket_to_dataframe](#read_s3_bucket_to_dataframe) method to validate the s3_url before parsing it. 
 
 Example Usage 
 
