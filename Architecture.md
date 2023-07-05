@@ -1,8 +1,6 @@
-# Overview 
+# Architecture Diagram
 
-Information Regarding the various classes and files within the source code and how they are used
-
-**Addition of Diagram Showing Full Architecture of Project** 
+![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/51513589-049d-4dba-b6fe-e39da6008eda)
 
 # database_scripts directory
 Contains the main python scripts, which perform database operations. 
