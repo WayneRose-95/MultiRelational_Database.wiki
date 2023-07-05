@@ -2,9 +2,7 @@
 
 ## Parameters: 
 
-datastore_config_file : str 
-
-The file pathway to the datastore_config_file. 
+- `datastore_config_file` (str) :  The file pathway to the datastore_config_file. 
 
 ## Explanation
 This class contains the following methods 
@@ -21,8 +19,9 @@ It also calls the
 [DatabaseConnector()](https://github.com/WayneRose-95/MultiRelational_Database/wiki/DatabaseConnector()) class 
 
 ## Example Usage 
-
+```
 sql = SQLAlterations("datastore_config.yaml") 
+```
 
 # connect_to_database
 Parameters 
@@ -40,9 +39,7 @@ If the method is succesful, please refer to the
 
 ## Parameters 
 
-sql_file_path : str 
-
-The file pathway to the sql_file 
+- `sql_file_path` (str) :  The file pathway to the sql_file 
 
 ## Explanation 
 
@@ -70,9 +67,7 @@ At the end of the method, the session will be closed.
 
 ## Parameters 
 
-target_datastore_config_file_name : str 
-
-The file pathway to the credentials of the configured datastore. 
+target_datastore_config_file_name (str) : The file pathway to the credentials of the configured datastore. 
 
 ## Explanation 
 
