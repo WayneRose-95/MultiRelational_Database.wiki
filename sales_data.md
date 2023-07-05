@@ -6,19 +6,22 @@ Below is the current data model of the sales_data database
 
 # SQL Scripts 
 
-Main SQL Scripts used in Automation Process. These scripts are called in the order listed below. 
+Main SQL Scripts used in Automation Process. These scripts are called in the order listed below.
 
-| SQL Script | Directory | 
-| ---------- | --------- | 
-alter_table_schema.sql | DDL 
-column_additions.sql | DDL 
-add_weight_class_column_script.sql | DML
-alter_dim_product_details_table_schema.sql | DDL 
-add_primary_keys.sql | DDL 
-orders_table_FK_constraints.sql | DDL
-update_orders_table_foreign_keys.sql | DML
-dim_currency_FK_constraint.sql | DML 
-update_dim_currency_table_foreign_keys.sql | DML 
+
+| SQL Script                              | Directory | 
+| :-------------------------------------:| :-------: | 
+| alter_table_schema.sql                  |    DDL    |
+| column_additions.sql                    |    DDL    |
+| add_weight_class_column_script.sql      |    DML    |
+| alter_dim_product_details_table_schema.sql |   DDL   |
+| add_primary_keys.sql                    |    DDL    |
+| orders_table_FK_constraints.sql         |    DDL    |
+| update_orders_table_foreign_keys.sql    |    DML    |
+| dim_currency_FK_constraint.sql          |    DML    |
+| update_dim_currency_table_foreign_keys.sql |   DML   |
+
+
 
 # alter_table_schema.sql 
 
@@ -55,7 +58,7 @@ Adds primary keys to each of the tables.
 Each table's primary key is to set below 
 
 | Table | Primary Key | 
-| ----- | ----------- | 
+| :-----: | :-----------: | 
 | orders_table | order_key| 
 | dim_users | user_key | 
 | dim_product_details | product_key | 
