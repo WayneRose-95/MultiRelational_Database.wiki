@@ -10,8 +10,17 @@ The class contains the following methods
 - clean_user_data
 - clean_store_data
 - clean_card_details 
-- add_new_rows
+- clean_orders_table 
+- clean_time_event_table
+- clean_product_table
+- clean_currency_table 
+- clean_currency_exchange_rates 
 - _upload_to_database
+- add_new_rows
+- convert_to_kg
+- convert_text_file_to_dict
+- clean_dates
+
 
 # __init__ 
 
@@ -29,17 +38,11 @@ data_cleaning = DataCleaning('datastore_config.yaml')
 # clean_user_data 
 
 ## Parameters
-source_table_name (str): 
+- `source_table_name` (str): The table name in the source database from which data needs to be extracted and cleaned.
 
-The table name in the source database from which data needs to be extracted and cleaned.
+- `source_database_config_file_name` (str): The name of the config file used to connect to the source database.
 
-source_database_config_file_name (str):
-
-The name of the config file used to connect to the source database.
-
-datastore_table_name (str): 
-
-The name of the table where the cleaned data will be uploaded to the target datastore.
+- `datastore_table_name` (str): The name of the table where the cleaned data will be uploaded to the target datastore.
 
 ## Explanation 
 
@@ -52,15 +55,183 @@ It reads the table into a pandas DataFrame, performs data cleaning operations, s
 ```
 cleaned_data = data_cleaning.clean_user_data('source_users', 'source_db_config.yaml', 'cleaned_users')
 ```
+# clean_store_data 
 
+## Parameters
+
+- `source_table_name` (str): The table name in the source database.
+
+- `source_database_config_file_name` (str): The name of the config file used to connect to the source database.
+
+- `datastore_table_name` (str): The name of the table which will be uploaded to the datastore.
+
+## Explanation
+
+The clean_store_data method reads store_data from an RDS as a Pandas DataFrame, cleans it using Pandas, 
+and uploads it to the datastore.
+
+## Example Usage
+
+```
+data_cleaning = DataCleaning()
+my_object.clean_store_data('source_table', 'config_file.yaml', 'store_data')
+```
+# clean_card_details 
+
+## Parameters
+
+- `link_to_pdf` (str) : The link to the PDF file.
+- `datastore_table_name` (str) : The name of the table to be uploaded to the datastore.
+
+## Explanation
+The clean_card_details method cleans a PDF file with card details and uploads it to a datastore.
+
+## Example Usage
+
+data_cleaning = DataCleaning("datastore_config.yaml")
+data_cleaning.clean_card_details('https://www.examplepdf.com', 'card_details')
+
+
+# clean_orders_table 
+
+## Parameters
+- `source_table_name`(str): The name of the table in the source database.
+- `source_database_config_file_name` (str): The name of the configuration file for the source database.
+- `datastore_table_name` (str): The name of the table to be uploaded to the datastore.
+
+## Explanation
+The `clean_orders_table` method performs data cleaning operations on the `orders_table`. 
+This is the fact table of the STAR Schema database, from which all of the other dimension tables connect to it.  
+It reads the table from the source database, drops unnecessary columns, and uploads the cleaned table to the datastore.
+
+## Example Usage
+
+```
+data_cleaning = DataCleaning()
+data_cleaning.clean_orders_table('source_table', 'config_file.yaml', 'orders_table')
+```
+
+# clean_time_event_table 
+
+## Parameters
+- `s3_bucket_url` (str): The URL of the AWS S3 bucket containing the time_dimension table.
+- `datastore_table_name` (str): The name of the table to be uploaded to the datastore.
+
+## Explanation
+
+The clean_time_event_table method reads the time_dimension table from an AWS S3 bucket,
+performs data cleaning operations, and uploads the cleaned table to the datastore.
+
+## Example Usage
+
+```
+data_cleaning = DataCleaning()
+data_cleaning.clean_time_event_table('link_to_s3_url', 'time_event_table')
+```
+Where 'link_to_s3_url' is  the link to the S3 Bucket hosted on AWS. 
+Replace the 'link_to_s3_url' with the link to the S3 Bucket 
+
+
+# clean_product_table
+
+## Parameters
+- `s3_bucket_url` (str): The link to the S3 bucket where the CSV file is located.
+- `datastore_table_name` (str): The name of the table to be uploaded to the datastore.
+
+## Explanation
+
+This method reads a CSV file from an S3 bucket, performs data cleaning operations, and then uploads the cleaned data to a datastore. The cleaning operations include filtering rows, converting data types, stripping characters, applying a conversion method, dropping null values, setting the index, adding new columns, rearranging columns, and adding new rows.
+
+## Example Usage
+
+```
+cleaner = DataCleaning()
+cleaned_products = cleaner.clean_product_table("s3://bucket/products.csv", "cleaned_products")
+```
+
+# clean_currency_table
+
+## Parameters
+
+- `source_file_name` (str): The name of the source file containing currency data.
+- `country_code_subset` (list): A list of country codes used to filter the currency table.
+- `datastore_table_name` (str): The name of the table to be uploaded to the datastore.
+
+## Explanation
+
+This method reads a JSON file containing currency data, performs data cleaning operations, filters rows based on the provided country codes, and then uploads the cleaned data to a datastore. The cleaning operations include resetting the index, setting column names, adding a new column for indexing, rearranging columns, and adding new rows.
+
+## Example Usage
+
+```
+cleaner = DataCleaning()
+cleaned_currency = cleaner.clean_currency_table("currency_data.json", ["USD", "EUR"], "cleaned_currency")
+```
+
+# clean_currency_exchange_rates
+
+## Parameters
+
+- `page_url` (str): The URL of the web page containing currency exchange rate data.
+- `table_body_xpath` (str): The XPath expression to locate the table body element on the web page.
+- `timestamp_xpath` (str): The XPath expression to locate the timestamp element on the web page.
+- `data_headers` (list): A list of headers for the currency exchange rate data table.
+- `source_file_name` (str): The name of the source file containing additional currency data.
+- `currency_mapping_document_name` (str): The name of the text file containing currency code mappings.
+- `currency_code_subset` (list): A list of currency codes used to filter the currency exchange rate table.
+- `datastore_table_name` (str): The name of the table to be uploaded to the datastore.
+
+## Explanation
+This method extracts currency exchange rate data from a web page using Selenium's Webdriver, performs data cleaning operations, applies currency code mappings, adds a new row, sets the index, adds an indexing column, rearranges columns, filters rows based on the provided currency codes, adds new rows, and then uploads the cleaned data to a datastore.
+
+## Example Usage
+
+```
+cleaner = DataCleaning()
+cleaned_exchange_rates = cleaner.clean_currency_exchange_rates(
+    "https://example.com/rates",
+    "//table/tbody",
+    "//div[@class='timestamp']",
+    ["Currency", "Rate"],
+    "currency_data.json",
+    "currency_mappings.txt",
+    ["USD", "EUR", "GBP"],
+    "cleaned_exchange_rates"
+)
+```
+
+
+# _upload_to_database
+
+## Parameters
+
+- `dataframe` (pd.DataFrame): The pandas DataFrame containing the cleaned data to be uploaded to the target datastore.
+
+- `database_engine`: The database engine used to connect to the target datastore. This should be created during the initialization of the DataCleaning class.
+
+- `datastore_table_name` (str): The name of the table to which the data will be uploaded in the target datastore.
+
+
+## Explanation
+
+This method is used to upload the cleaned data in the pandas DataFrame to the target datastore. 
+
+It uses the upload_to_db method from the DatabaseConnector class to perform the upload operation.
+
+## Example Usage
+
+```
+data_cleaning = DataCleaning("datastore_config.yaml")
+data_cleaning._upload_to_database(cleaned_data, data_cleaning.engine, 'cleaned_users')
+```
+
+Please note that the _upload_to_database method is intended for internal use within the DataCleaning class and should not be called directly from outside the class.
 
 # add_new_rows 
 
 ## Parameters: 
 
-rows_to_add (list): 
-
-A list of dictionaries containing the rows to be added to the DataFrame. Each dictionary represents a row.
+- `rows_to_add` (list): A list of dictionaries containing the rows to be added to the DataFrame. Each dictionary represents a row.
 
 
 ## Explanation
@@ -79,78 +250,65 @@ new_rows = [
 new_rows_addition = DataCleaning.add_new_rows(new_rows)
 
 ```
-
-# _upload_to_database
+# convert_to_kg
 
 ## Parameters
+- `weight`: The numerical weight of the object.
 
-dataframe (pd.DataFrame): 
+## Explanation
+The `convert_to_kg` method is a utility method that standardizes weights into kilograms (kg). It accepts a weight value and performs the necessary conversions to return the weight in kg. It handles different formats such as 'kg', 'g', 'ml', 'oz', and multipack weights.
 
-The pandas DataFrame containing the cleaned data to be uploaded to the target datastore.
+## Example Usage
+```
+my_object = DataCleaning()
+my_object.convert_to_kg(150)  # Output: 150.0
+my_object.convert_to_kg('250g')  # Output: 0.25
+my_object.convert_to_kg('12 x 100g')  # Output: 1.2
+my_object.convert_to_kg('8oz')  # Output: 0.23
+```
 
-database_engine: 
+# convert_text_file_to_dict
 
-The database engine used to connect to the target datastore. 
-This should be created during the initialization of the DataCleaning class.
+## Parameters
+- `text_file_name`: The name of the text file to be converted.
 
+## Explanation
+The convert_text_file_to_dict method reads a text file and converts its contents into a dictionary. Each line of the file is treated as a key-value pair, with the key and value separated by a comma. The method returns the resulting dictionary.
 
-datastore_table_name (str): 
+Example Usage
+Assuming the contents of the text file named 'mapping.txt' are as follows:
 
-The name of the table to which the data will be uploaded in the target datastore.
+```
+key1,value1
+key2,value2
+key3,value3
+```
 
+```
+my_object = DataCleaning()
+my_object.convert_text_file_to_dict('mapping')  
+```
+
+Output 
+
+```
+Output: {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
+```
+
+# clean_dates
+
+## Parameters
+`date`: A date object.
 
 ## Explanation
 
-This method is used to upload the cleaned data in the pandas DataFrame to the target datastore. 
-
-It uses the upload_to_db method from the DatabaseConnector class to perform the upload operation.
+The clean_dates method is a utility method to clean and standardize dates extracted from data sources. It accepts a date object and applies specific formatting rules to convert the date into a datetime format. It handles different date formats, such as 'YYYY-MM-DD', 'YYYY/MM/DD', and 'YYYY Month DD'.
 
 ## Example Usage
 
 ```
-data_cleaning._upload_to_database(cleaned_data, data_cleaning.engine, 'cleaned_users')
+my_object = DataCleaning()
+my_object.clean_dates('2022-12-31')  # Output: 2022-12-31 00:00:00
+my_object.clean_dates('2022/12/31')  # Output: 2022-12-31 00:00:00
+my_object.clean_dates('2022 June 15')  # Output: 2022-06-15 00:00:00
 ```
-
-Please note that the _upload_to_database method is intended for internal use within the DataCleaning class and should not be called directly from outside the class.
-
-
-# clean_store_data 
-
-## Parameters
-
-source_table_name (str): The table name in the source database.
-
-source_database_config_file_name (str):
-
-The name of the config file used to connect to the source database.
-datastore_table_name (str): 
-
-The name of the table which will be uploaded to the datastore.
-
-## Explanation
-The clean_store_data method reads store_data from an RDS as a Pandas DataFrame, cleans it using Pandas, 
-and uploads it to the datastore.
-
-## Example Usage
-
-```
-data_cleaning = DataCleaning()
-my_object.clean_store_data('source_table', 'config_file.yaml', 'store_data')
-```
-# clean_card_details 
-
-## Parameters
-link_to_pdf : str 
-
-The link to the PDF file.
-datastore_table_name : str 
-
-The name of the table to be uploaded to the datastore.
-
-## Explanation
-The clean_card_details method cleans a PDF file with card details and uploads it to a datastore.
-
-## Example Usage
-
-data_cleaning = DataCleaning("datastore_config.yaml")
-data_cleaning.clean_card_details('https://www.examplepdf.com', 'card_details')
