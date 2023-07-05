@@ -6,20 +6,20 @@ It provides methods for cleaning and transforming data within a pandas DataFrame
 
 The class contains the following methods 
 
-- __init__ 
-- clean_user_data
-- clean_store_data
-- clean_card_details 
-- clean_orders_table 
-- clean_time_event_table
-- clean_product_table
-- clean_currency_table 
-- clean_currency_exchange_rates 
-- _upload_to_database
-- add_new_rows
-- convert_to_kg
-- convert_text_file_to_dict
-- clean_dates
+- [__init__](#__init__)
+- [clean_user_data](#clean_user_data)
+- [clean_store_data](#clean_store_data)
+- [clean_card_details](#clean_card_details) 
+- [clean_orders_table](#clean_orders_table) 
+- [clean_time_event_table](#clean_time_event_table)
+- [clean_product_table](#clean_product_table)
+- [clean_currency_table](#clean_currency_table)
+- [clean_currency_exchange_rates](#clean_currency_exchange_rates) 
+- [_upload_to_database](#_upload_to_database)
+- [add_new_rows](#add_new_rows)
+- [convert_to_kg](#convert_to_kg)
+- [convert_text_file_to_dict](#convert_text_to_dict)
+- [clean_dates](#clean_dates)
 
 
 # __init__ 
