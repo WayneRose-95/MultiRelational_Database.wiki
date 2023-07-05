@@ -1,12 +1,8 @@
 ## Parameters 
 
-file_name : str 
+`file_name` (str) :  The name of the file to access. 
 
-The name of the file to access. 
-
-file_directory : str 
-
-The directory of where the file is located. 
+file_directory (str) : The directory of where the file is located. 
 
 
 ## Explanation 
