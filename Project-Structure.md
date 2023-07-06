@@ -167,6 +167,7 @@ Using data_extraction.py as an example:
 # sales_data
 Below is a diagram showing the contents of the sales_data folder 
 ![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/7b4b95f8-2284-4067-8ab5-34a3e201c606)
+
 The sales_data directory consists of the following sub-directories 
 
 - data_models
@@ -245,7 +246,6 @@ This directory contains source_data_files which are used within the database_scr
 ## country_data.json 
 A .json file which contains data for countries, their currency codes and their respective symbols. 
 When loading the .json file into python, ensure that UTF-8 encoding is enabled or an exception will be raised. 
-
 An example record is shown below 
 
 ![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/0978814f-6ed7-49fd-aac0-254aefff667d)
@@ -256,6 +256,7 @@ The .json file is used within the **data_extraction.py** script as a method of t
 A .txt file which contains the names of currencies, and the codes, which they are mapped to. 
 This file is called in the data_cleaning.py script as a method of the DataCleaning class called extract_currency_conversion_data. 
 An example of some records of this file are shown below 
+
 ![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/5bc65d1a-a7dc-4dff-a5c8-2abdfe38b979)
 
 ## currency_conversions.csv
