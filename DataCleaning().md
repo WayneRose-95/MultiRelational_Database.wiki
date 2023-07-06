@@ -21,6 +21,11 @@ The class contains the following methods
 - [convert_text_file_to_dict](#convert_text_to_dict)
 - [clean_dates](#clean_dates)
 
+From these methods the following function 
+
+- [perform_data_cleaning](#perform_data_cleaning)
+
+Is called to combine each of the methods from the class into a function which performs the data cleaning process. 
 
 # __init__ 
 
@@ -312,3 +317,36 @@ my_object.clean_dates('2022-12-31')  # Output: 2022-12-31 00:00:00
 my_object.clean_dates('2022/12/31')  # Output: 2022-12-31 00:00:00
 my_object.clean_dates('2022 June 15')  # Output: 2022-06-15 00:00:00
 ```
+
+# perform_data_cleaning 
+
+## Parameters 
+
+- `target_datastore_config_file_name` : The name of the config_file which connects to the users' target datastore 
+- `source_config_file_name` : The name of the config_file which connects to the AWS RDS source database
+- `currency_code_mapping_file_name` : The name of the file / filepath to the 
+[currency_code_mapping.txt](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#currency_code_mappingtxt) file
+
+- `country_data_source_file_name` : The name of the file / filepath to the 
+[country_data.json](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#country_datajson) file 
+- `currency_conversion_output_file_name` : The name of the .csv file which is output from the [extract_currency_conversion_data](https://github.com/WayneRose-95/MultiRelational_Database/wiki/DatabaseExtractor()#extract_currency_conversion_data) method. 
+Or the [clean_currency_exchange_rates](https://github.com/WayneRose-95/MultiRelational_Database/wiki/DataCleaning()#clean_currency_exchange_rates) method.
+
+## Explanation 
+
+This function creates an instance of the DataCleaning class, and then calls cleaning methods to create and upload the tables to the datastore. 
+
+Firstly, it creates and land_tables in the datastore 
+
+Using these methods 
+- [clean_user_data](#clean_user_data)
+- [clean_store_data](#clean_store_data)
+- [clean_card_details](#clean_card_details) 
+- [clean_orders_table](#clean_orders_table) 
+- [clean_time_event_table](#clean_time_event_table)
+- [clean_product_table](#clean_product_table)
+- [clean_currency_table](#clean_currency_table)
+- [clean_currency_exchange_rates](#clean_currency_exchange_rates) 
+
+The methods are then repeated with different parameters to create the facts and dimensions. 
+
