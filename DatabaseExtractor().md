@@ -1,18 +1,8 @@
 This class is responsible for extracting the data from various sources. 
 
-Upon initialisation, the class creates an instance from the [DatabaseConnector](https://github.com/WayneRose-95/MultiRelational_Database/wiki/DatabaseConnector()) class from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script. 
-
-This allows for all methods to be used from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script inside the [data_extraction](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#data_extractionpy) script. 
-
-This class takes no parameters upon being called. 
-As such, it can be called like so
-
-````
-extractor = DatabaseExtractor() 
-````
-
 This class contains the following methods 
 
+- [__init__](#__init__)
 - [list_db_tables](#list_db_tables) 
 - [read_rds_table](#read_rds_table) 
 - [retrieve_pdf_data](#retrieve_pdf_data)
@@ -25,6 +15,23 @@ This class contains the following methods
 - [parse_s3_url_json](#parse_s3_url_json)
 - [_is_valid_url](#_is_valid_url)
 
+# __init__
+
+Upon initialisation, the class creates an instance from the [DatabaseConnector](https://github.com/WayneRose-95/MultiRelational_Database/wiki/DatabaseConnector()) class from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script. 
+
+```
+def __init__(self):
+    self.database_connector = DatabaseConnector()
+```
+
+This allows for all methods to be used from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script inside the [data_extraction](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#data_extractionpy) script. 
+
+This class takes no parameters upon being called. 
+As such, it can be called like so
+
+````
+extractor = DatabaseExtractor() 
+````
 # list_db_tables
 ## Parameters 
 config_file_name : str
