@@ -12,9 +12,7 @@ The class contains the following methods
 
 ## Parameters 
 
-page_url : str 
-
-The url of the webpage. 
+`page_url` (str) : The url of the webpage. 
 
 ## Explanation 
 
@@ -40,9 +38,7 @@ currency_extractor.land_first_url(
 
 ## Parameters
 
-timestamp_xpath : str 
-
-The xpath representing the timestamp web element on the webpage 
+`timestamp_xpath` (str) : The xpath representing the timestamp web element on the webpage 
 
 ## Explanation 
 
@@ -65,9 +61,7 @@ currency_extractor.extract_timestamp(
 
 ## Parameters
 
-table_body_xpath : str 
-
-The xpath which represents the web element for the table on the website. 
+`table_body_xpath` (str) : The xpath which represents the web element for the table on the website. 
 
 ## Explanation 
 
@@ -88,19 +82,13 @@ currency_extractor.extract_timestamp(
 
 # data_to_dataframe 
 
-Parameters 
+## Parameters 
 
-data  
+`data` : The data extracted from the website. 
 
-The data extracted from the website. 
+`headers` : The headers the user sets for the dataframe. 
 
-headers 
-
-The headers the user sets for the dataframe. 
-
-file_name 
-
-The name of the file exported to .csv 
+`file_name` : The name of the file exported to .csv 
 
 
 ## Explanation 
@@ -135,27 +123,17 @@ currency_extractor.data_to_dataframe(
 
 # scrape_information 
 
-Parameters 
+## Parameters 
 
-page_url : str 
+`page_url` (str) :  The url to the webpage 
 
-The url to the webpage 
+`table_body_xpath` (str) :  The web element which represents the table from the website. 
 
-table_body_xpath : str 
+`timestamp_xpath` (str) : The xpath representing the timestamp web element on the webpage 
 
-The web element which represents the table from the website. 
+`data_headers` (list) :  A list of headers representing the column names of the dataframe. 
 
-timestamp_xpath : str 
-
-The xpath representing the timestamp web element on the webpage 
-
-data_headers : list 
-
-A list of headers representing the column names of the dataframe. 
-
-file_name : str 
-
-The name of the file to be exported. 
+`file_name` (str) : The name of the file to be exported. 
 
 ## Explanation 
 
