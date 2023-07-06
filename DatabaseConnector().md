@@ -1,5 +1,4 @@
-A class which contains methods which allow for connections to databases, as well as 
-uploading tables to databases. 
+A class which contains methods which allow for connections to databases, as well as uploading tables to databases. 
 
 This class takes no parameters. It can be instantiated by assigning it to a variable. 
 
@@ -18,14 +17,10 @@ This class contains the following methods:
 # read_database_credentials
 ## Parameters 
 
-config_file : yaml 
-
-The file path to where the .yaml file is located. 
+`config_file` (yaml) : The file path to where the .yaml file is located. 
 
 ## Explanation 
 Reads database credentials from a .yaml file. 
-
-Where config_file =  the file path to the directory where the .yaml file is located. 
  
 Returns a dictionary containing key-value pairs of the .yaml file. 
 
@@ -36,7 +31,7 @@ If the pathway to the file cannot be found then a FileNotFoundError will be rais
 Else if the user passes in an invalid .yaml file then a YAMLError will be raised.  
 
 ## Example usage: 
-
+Assuming that the user has a .yaml file named **test.yaml**
 ````
 test.yaml file 
 
@@ -77,8 +72,7 @@ Output
 # create_connection_string
 
 ## Parameters
-config_file_name 
-The file pathway to the config_file. 
+`config_file_name` : The file pathway to the config_file. 
 
 Creates a string based on the dictionary returned from the read_database_credentials method. 
 
@@ -115,8 +109,7 @@ Output
 
 ## Parameters 
 
-config_file_name
-the file pathway to the config_file. 
+`config_file_name` : the file pathway to the config_file. 
 
 ## Explanation
 This method is used to establish a connection to the database. 
@@ -133,18 +126,19 @@ If the database connection is unsuccessful, an OperationalError will be raised.
 # upload_to_db
 
 ## Parameters 
-dataframe 
-A pandas dataframe object 
+`dataframe` : A pandas dataframe object 
 
-connection 
-A database engine object 
+`connection` : A database engine object 
 
-table_name : str 
-The name of the table to be uploaded to the database
+`table_name` (str) : The name of the table to be uploaded to the database
 
 ## Explanation 
 
 This method uploads tables to a datastore. 
+
+By default, if the table already exists inside the datastore, it is dropped and recreated. 
+
+If the table has dependencies on other tables inside the database, an exception will be raised. 
 
 ## Example usage 
 
@@ -164,6 +158,4 @@ database_connection = DatabaseConnector()
 database_connection.upload_to_db(df, connection, "test_table") 
  
 ```
-By default, if the table already exists inside the datastore, it is dropped and recreated. 
 
-If the table has dependencies on other tables inside the database, an exception will be raised. 
