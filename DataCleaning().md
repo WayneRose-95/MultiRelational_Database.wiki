@@ -15,6 +15,7 @@ The class contains the following methods
 - [clean_product_table](#clean_product_table)
 - [clean_currency_table](#clean_currency_table)
 - [clean_currency_exchange_rates](#clean_currency_exchange_rates) 
+- [load_dimension_table](#load_dimension_table)
 - [_upload_to_database](#_upload_to_database)
 - [add_new_rows](#add_new_rows)
 - [convert_to_kg](#convert_to_kg)
@@ -78,7 +79,7 @@ and uploads it to the datastore.
 ## Example Usage
 
 ```
-data_cleaning = DataCleaning()
+data_cleaning = DataCleaning('datastore_config.yaml')
 my_object.clean_store_data('source_table', 'config_file.yaml', 'store_data')
 ```
 # clean_card_details 
@@ -112,7 +113,7 @@ It reads the table from the source database, drops unnecessary columns, and uplo
 ## Example Usage
 
 ```
-data_cleaning = DataCleaning()
+data_cleaning = DataCleaning('datastore_config.yaml')
 data_cleaning.clean_orders_table('source_table', 'config_file.yaml', 'orders_table')
 ```
 
@@ -130,7 +131,7 @@ performs data cleaning operations, and uploads the cleaned table to the datastor
 ## Example Usage
 
 ```
-data_cleaning = DataCleaning()
+data_cleaning = DataCleaning('datastore_config.yaml')
 data_cleaning.clean_time_event_table('link_to_s3_url', 'time_event_table')
 ```
 Where 'link_to_s3_url' is  the link to the S3 Bucket hosted on AWS. 
@@ -150,7 +151,7 @@ This method reads a CSV file from an S3 bucket, performs data cleaning operation
 ## Example Usage
 
 ```
-cleaner = DataCleaning()
+cleaner = DataCleaning('datastore_config.yaml')
 cleaned_products = cleaner.clean_product_table("s3://bucket/products.csv", "cleaned_products")
 ```
 
@@ -169,7 +170,7 @@ This method reads a JSON file containing currency data, performs data cleaning o
 ## Example Usage
 
 ```
-cleaner = DataCleaning()
+cleaner = DataCleaning('datastore_config.yaml')
 cleaned_currency = cleaner.clean_currency_table("currency_data.json", ["USD", "EUR"], "cleaned_currency")
 ```
 
@@ -192,7 +193,7 @@ This method extracts currency exchange rate data from a web page using Selenium'
 ## Example Usage
 
 ```
-cleaner = DataCleaning()
+cleaner = DataCleaning('datastore_config.yaml')
 cleaned_exchange_rates = cleaner.clean_currency_exchange_rates(
     "https://example.com/rates",
     "//table/tbody",
@@ -204,6 +205,106 @@ cleaned_exchange_rates = cleaner.clean_currency_exchange_rates(
     "cleaned_exchange_rates"
 )
 ```
+# load_dimension_table 
+
+## Parameters 
+- `datastore_land_table` (pd.DataFrame) : A dataframe containing data created from the clean methods. 
+- `datastore_table_name`(str) : The name of the table to be uploaded to the datastore 
+- `mapping` (dict) = None : An optional parameter to apply mapping to the dataframe. By default, it is None 
+- `subset` (list) = None : An optional parameter to filter the dataframe by a list of values. By defult, it is None 
+- `additional_rows` (list) = None : An optional parameter to add additional rows to the start of the dataframe. By default, it is None 
+
+Returns: 
+- `dimension_table` (pd.DataFrame) : A DataFrame which contains the dimension table 
+
+## Explanation 
+
+This method uploads a dimension table to the datastore using the cleaned dataframe returned from the clean methods. 
+
+The method has multiple optional parameters which are set to None by default 
+
+- `mapping`
+- `subset`
+- `additional_rows`
+
+Below is an extract of the source code explaining the logic for when each of the optional parameters are applied 
+
+```
+        if mapping:
+            # Apply the mapping to the specified column
+            datastore_land_table = datastore_land_table.assign(
+                availability=datastore_land_table["availability"].map(mapping)
+            )
+
+        if subset:
+            try:
+                # Filter rows based on the specified subset
+                datastore_land_table = datastore_land_table[
+                    datastore_land_table["country_code"].isin(subset)
+                ]
+            except KeyError:
+                datastore_land_table = datastore_land_table[
+                    datastore_land_table["currency_code"].isin(subset)
+                ]
+
+        if additional_rows:
+            # Add additional rows to the start of the table
+            additional_rows_df = pd.DataFrame(additional_rows)
+            datastore_land_table = pd.concat(
+                [additional_rows_df, datastore_land_table]
+            ).reset_index(drop=True)
+```
+
+## Example Usage
+
+Assuming that there is a land_table which looks like this: 
+
+| A  | B  | C |
+| :--:| :---: | :--:|
+| 1 | 2 | 3 |
+| 4 | 5 | 6 | 
+
+
+```
+# using additional_rows 
+cleaner = DataCleaning('datastore_config.yaml')
+cleaner.load_dimension_table(land_table, "land_test_data", additional_rows=[{"A" : -1, "B": 0, "C": 2}])
+```
+Output 
+
+| A  | B  | C |
+| :--:| :---: | :--:|
+|-1| 0 | 2 |
+| 1 | 2 | 3 |
+| 4 | 5 | 6 | 
+
+```
+# using subset 
+cleaner = DataCleaning('datastore_config.yaml')
+cleaner.load_dimension_table(land_table, "land_test_data", subset=[1, 2, 3])
+```
+
+Output 
+
+| A  | B  | C |
+| :--:| :---: | :--:|
+|NaN|  NaN  | 2 |
+| 1 | 2 | 3 |
+
+
+Using mapping 
+
+```
+cleaner = DataCleaning('datastore_config.yaml')
+cleaner.load_dimension_table(land_table, "land_test_data", mapping={1 : True, 2 : False})
+```
+
+Output 
+
+| A  | B  | C |
+| :--:| :---: | :--:|
+| True | False | 3 |
+| 4 | 5 | 6 | 
 
 
 # _upload_to_database
