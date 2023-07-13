@@ -316,7 +316,9 @@ The optional parameters can be combined for multiple use cases.
 
 - `database_engine`: The database engine used to connect to the target datastore. This should be created during the initialization of the DataCleaning class.
 
-- `datastore_table_name` (str): The name of the table to which the data will be uploaded in the target datastore.
+- `datastore_table_name` Optional(str): The name of the table to which the data will be uploaded in the target datastore.
+
+- `dimension_table_name` Optional(str) : The name of the dimension table to be uploaded to the target datastore 
 
 
 ## Explanation
@@ -331,8 +333,10 @@ It uses the upload_to_db method from the DatabaseConnector class to perform the 
 data_cleaning = DataCleaning("datastore_config.yaml")
 data_cleaning._upload_to_database(cleaned_data, data_cleaning.engine, 'cleaned_users')
 ```
+If the `dimension_table_name` parameter is selected, then when uploaded the data will be appended to the target table. 
 
 Please note that the _upload_to_database method is intended for internal use within the DataCleaning class and should not be called directly from outside the class.
+
 
 # add_new_rows 
 
