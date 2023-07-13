@@ -306,6 +306,7 @@ Output
 | True | False | 3 |
 | 4 | 5 | 6 | 
 
+The optional parameters can be combined for multiple use cases. 
 
 # _upload_to_database
 
