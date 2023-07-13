@@ -12,9 +12,7 @@ Main SQL Scripts used in Automation Process. These scripts are called in the ord
 | SQL Script                              | Directory | 
 | :-------------------------------------:| :-------: | 
 | alter_table_schema.sql                  |    DDL    |
-| column_additions.sql                    |    DDL    |
 | add_weight_class_column_script.sql      |    DML    |
-| alter_dim_product_details_table_schema.sql |   DDL   |
 | add_primary_keys.sql                    |    DDL    |
 | orders_table_FK_constraints.sql         |    DDL    |
 | update_orders_table_foreign_keys.sql    |    DML    |
@@ -27,10 +25,6 @@ Main SQL Scripts used in Automation Process. These scripts are called in the ord
 
 Alters the schema of the loaded tables into the datastore. 
 
-# column_additions.sql 
-
-Adds additional columns the tables post load into the datastore. 
-Currently, this is set to be adjusted in a future update. 
 
 # add_weight_class_column_script.sql 
 Uses SQL's CASE statement to populate the weight_class script with data. 
@@ -47,10 +41,6 @@ SET weight_class =
   END;
 ```
 
-# alter dim_product_details_table_schema.sql 
-
-Alters the schema for the dim_product _details table after the column additions and the logic 
-for the weight_class has populated the column inside the dim_product_details table. 
 
 # add_primary_keys.sql 
 
