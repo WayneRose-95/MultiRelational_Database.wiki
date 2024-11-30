@@ -74,6 +74,7 @@ Followed by the `Super Store` type, `Mall Kiosk` and `Outlet` stores rsspectivel
 ## How quickly is the company making sales? 
 
 The year in which business generated the highest rate of sales was in the year `2013`. 
+
 On average, a sale was made every `2 minutes & 17 seconds`.   
 
 
