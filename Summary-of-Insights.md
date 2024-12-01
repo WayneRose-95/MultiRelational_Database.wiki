@@ -21,7 +21,8 @@ Around `two-thirds` of all stores are based in the UK.
 
 Across the dataset, `August` is the month which has the highest value of total_sales
 
-![image](https://github.com/user-attachments/assets/aabc9a66-9b4a-4452-ae25-60ea9ef8559f)
+![image](https://github.com/user-attachments/assets/7abdd020-4668-4dcb-9e4e-2d46ba041ad4)
+
 
 ## How many sales are coming from online?
 
