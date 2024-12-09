@@ -1,6 +1,7 @@
 # Architecture Diagram
 
-![Architecture Diagram](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/738e106e-e35c-4a8c-981d-79143a134bcd)
+![image](https://github.com/user-attachments/assets/e8fd6280-575d-4397-a296-186233dbcba0)
+
 
 # database_scripts directory
 Contains the main python scripts, which perform database operations. 
