@@ -8,6 +8,10 @@ The folder structure is defined as follows:
 |__MultiRelational_Database 
 |   ├── __init__.py 
 |   ├── Backups 
+|   ├── config
+        ├── database_schema.yaml
+        ├── main_config.yaml
+        └── main_config_example.json   
 |   ├── credentials 
         ├── db_creds_template.yaml
         └── rds_creds_template.yaml
@@ -86,7 +90,7 @@ This folder consists of the following scripts
 - database_utils.py
 - file_handler.py
 - main.py 
-- sql_transformations.py 
+
 
 ![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/f2ca064c-571d-4ad5-8ddb-f2efbe62ee10)
 
@@ -94,7 +98,7 @@ This folder consists of the following scripts
 This python script extracts table data from a currency conversion website using Selenium's Webdriver. 
 Data from this extraction is saved within a .csv file called **currency_conversions.csv**. 
 
-This file name can be modified. Please see the [CurrencyRateExtractor Class](https://github.com/WayneRose-95/MultiRelational_Database/wiki/CurrencyRateExtractor()) section for more information. 
+This file name can be modified. Please see the [CurrencyExtractor Class](https://github.com/WayneRose-95/MultiRelational_Database/wiki/CurrencyExtractor()) section for more information. 
 
 ## data_cleaning.py 
 This python script is responsible for cleaning and uploading pandas dataframes to the users' datastore.
@@ -128,7 +132,6 @@ This function is imported into the following scripts
 - data_extraction.py 
 - database-utils.py 
 - data_cleaning.py 
-- sql_transformations.py 
 - currency_rate_extraction.py 
 
 ## main.py 
@@ -148,7 +151,7 @@ The log files within the directory are as follows:
 - data_extraction.log 
 - database_utils.log 
 - main.log
-- sql_transformations.log
+
 
 ![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/75e8db11-81b3-42ec-8fc1-525f13bffaf6)
 
