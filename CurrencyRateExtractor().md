@@ -1,3 +1,6 @@
+# Deprecation 
+`NOTE`: This class has been deprecated, please see [CurrencyExtractor](https://github.com/WayneRose-95/MultiRelational_Database/wiki/CurrencyExtractor)
+
 The CurrencyRateExtractor class extracts data from a table within a currency conversion website. 
 
 The class contains the following methods 
