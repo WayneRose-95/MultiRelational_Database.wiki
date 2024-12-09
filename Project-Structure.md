@@ -22,8 +22,8 @@ The folder structure is defined as follows:
 |       ├── data_extraction.py 
 |       ├── database_utils.py 
 |       ├── file_handler.py 
-|       ├── main.py 
-|       └── sql_transformations.py 
+|       └──main.py 
+|        
 |
 |    └── logs 
 |        ├── currency_rate_extractor.log
