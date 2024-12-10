@@ -12,7 +12,6 @@ There are five main python scripts
 - data_cleaning.py 
 - data_extraction.py 
 - database_utils.py 
-- sql_transformations.py 
 
 Each of these scripts has their own class. 
 
@@ -23,7 +22,7 @@ Below is a table of each script and the class it contains.
 | data_cleaning.py | DataCleaning | 
 | data_extraction.py | DatabaseExtraction |
 | database_utils.py | DatabaseConnector | 
-| sql_transformations.py | SQLTransformations | 
+
 
 # logs 
 
@@ -33,7 +32,7 @@ Various log files for the following python scripts
 - data_extraction.py 
 - data_cleaning.py
 - main.py 
-- sql_transformations.py 
+
 
 These are notated as 
 
@@ -41,7 +40,7 @@ These are notated as
 - data_extraction.log 
 - data_cleaning.log
 - main.log
-- sql_transformations.log 
+
 
 
 
