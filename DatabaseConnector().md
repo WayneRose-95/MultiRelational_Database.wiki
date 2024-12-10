@@ -129,7 +129,7 @@ database_connection.create_connection_string("test.yaml", connect_to_database=Tr
 Output 
 
 ```
-"postgresql+psycopg2://my_user:password123}@localhost:5432/mydb"
+"postgresql+psycopg2://my_user:***@localhost:5432/mydb"
 ```
  
 
@@ -165,6 +165,27 @@ For more information check, this link on different transaction isolation levels.
 
 https://www.geeksforgeeks.org/transaction-isolation-levels-dbms/
 
+# list_db_tables
+
+## Parameters 
+engine : Engine
+ 
+A sqlalchemy `Engine` object 
+
+## Explanation 
+This method reads in a .yaml configuration file to connect to a database. 
+Afterwards, it gets a list of all of the tables names present within the database to extract data from. 
+
+If there are any issues, an Exception will be raised. 
+
+## Example Usage 
+let `engine` be a `SQLAlchemy` `Engine` object 
+```
+extractor = DatabaseExtractor() 
+
+list_of_tables = extractor.list_db_tables(engine)
+
+```
 
 # upload_to_db
 
