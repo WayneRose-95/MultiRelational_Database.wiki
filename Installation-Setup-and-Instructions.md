@@ -2,16 +2,21 @@ This section contains instructions on how to set up the environment needed to ru
 
 Please follow the steps in the order, which they are listed. 
 
-# Setting up the environment 
+# Prerequisites 
 The environment of this project consists of the following main components 
 
 - Windows 10 or 11 Operating System
+- Anaconda or Miniconda
 - An IDE of your choice e.g. VSCode 
-- PGAdmin4 (to store the data locally) 
-- Anaconda 
+- PostgreSQL 13+ 
+- Java 8+ 
+- AWS CLI 
+- An IAM User on AWS with `S3::GetObject` Permissions
+
 
 Please ensure that each of these components are installed before starting. 
 
+# Prerequisite Installation Tutorials 
 For reference, here are some links to tutorials to get you started. 
 
 ## VSCode Installation Tutorial for Windows 10/11 
@@ -34,6 +39,12 @@ PGAdmin4 Installation Tutorial
 
 [![IMAGE ALT TEXT](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/57f8164b-496f-461d-974a-e93bf07c876e)](https://www.youtube.com/watch?v=yF8TezYsk5M&pp=ygUlcGdhZG1pbjQgaW5zdGFsbGF0aW9uIHdpbmRvd3MgMTAgLyAxMQ%3D%3D "PGAdmin 4 Tutorial")
 
+## Java 8 Installation for Windows 
+[![IMAGE ALT TEXT](https://github.com/user-attachments/assets/ae8b7143-b72b-4c83-b538-fda2e7f38079)](https://www.youtube.com/watch?v=Qtua8t20dA4&pp=ygUXaW5zdGFsbCBqYXZhIDggd2luZG93cyA%3D "Java 8 Installation")
+
+## AWS CLI Installation for Windows 
+
+[![IMAGE ALT TEXT](https://github.com/user-attachments/assets/69182ef5-17ae-4869-a465-2304606fe6a0)](https://www.youtube.com/watch?v=jCHOsMPbcV0&pp=ygUYaW5zdGFsbCBBV1MgQ0xJIHdpbmRvd3Mg "AWS CLI Installation")
 
 # Clone The Repository 
 
@@ -76,24 +87,29 @@ Within the credentials directory, create the following two files:
 Using the template files, copy the .yaml layout for both of the files into the created files. 
 Then fill in your database credentials. 
 
-# Running the Project 
-Open PGAdmin4, and create a database called "Sales_Data". 
+`**NOTE**`: The `db_creds.yaml` file is a sensitive file, and is available upon request. 
 
-Set the user of the database to the user which you have configured within the sales_data_creds.yaml file. 
+# Running the Project 
+
+
+Inside the `sales_data_creds.yaml` file, fill in credentials for the database user, their password, and the name of the database. 
+
+`NOTE`: If the database has not been created on the `Postgres` server, it will be created automatically before loading the data. 
 
 Next, change directory to the database_scripts directory. 
+
 Then run 
 
 ````
 python main.py
 ````
 
-Open PGAdmin4, and refresh your created database. 
+Open `PGAdmin4`, and refresh your created database. 
 
 You should see a list of tables created. 
 
-Right click onto the database, then click Generate ERD Diagram. 
+Right click onto the database, then click `Generate ERD Diagram`. 
 
 You should see the following diagram or something similar.  
 
-![image](https://github.com/WayneRose-95/MultiRelational_Database/assets/89411656/29b2e9d7-5b3e-4830-b420-c9bef8f377cf)
+![image](https://github.com/user-attachments/assets/065908dd-a9b9-42de-b372-0a11582fe883)
