@@ -3,7 +3,6 @@ This class is responsible for extracting the data from various sources.
 This class contains the following methods 
 
 - [__init__](#__init__)
-- [list_db_tables](#list_db_tables) 
 - [read_rds_table](#read_rds_table) 
 - [retrieve_pdf_data](#retrieve_pdf_data)
 - [read_s3_bucket_to_dataframe](#read_s3_bucket_to_dataframe)
@@ -17,40 +16,13 @@ This class contains the following methods
 
 # __init__
 
-Upon initialisation, the class creates an instance from the [DatabaseConnector](https://github.com/WayneRose-95/MultiRelational_Database/wiki/DatabaseConnector()) class from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script. 
-
-```
-def __init__(self):
-    self.database_connector = DatabaseConnector()
-```
-
-This allows for all methods to be used from the [database_utils.py](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#database_utilspy) script inside the [data_extraction](https://github.com/WayneRose-95/MultiRelational_Database/wiki/Project-Structure#data_extractionpy) script. 
-
 This class takes no parameters upon being called. 
-As such, it can be called like so
+As such, it can be instantiated like so
 
 ````
+# Instantiating an instance of the class
 extractor = DatabaseExtractor() 
 ````
-# list_db_tables
-## Parameters 
-config_file_name : str
- 
-The file pathway to the configuration file 
-
-## Explanation 
-This method reads in a .yaml configuration file to connect to a database. 
-Afterwards, it get a list of all of the tables names present within the database to extract data from. 
-
-If there are any issues, an Exception will be raised, and a print statement will prompt the user to verify 
-that the database credentials within the .yaml file are correct. 
-
-```
-extractor = DatabaseExtractor() 
-
-list_of_tables = extractor.list_db_tables("config.yaml")
-
-```
 
 # read_rds_table
 ## Parameters 
@@ -59,29 +31,26 @@ table_name : str
 
 The name of the table from the source database 
 
-config_file_name : str 
+engine : Engine
 
-The file pathway to the name of the .yaml configuration file 
+A `SQLAlchemy` `Engine` object
 
 ## Explanation 
-This method reads in a table from a database into a pandas DataFrame  by using a .yaml file as a configuration file in order to connect to the source database. 
+This method reads in a table from a database into a pandas DataFrame  by using a SQLAlchemy` `Engine` object.
 
-When calling this method, the instance of the DatabaseConnector method is used to initialise the database connection, 
-using the file pathway to the .yaml file as its argument. 
+The DataFrame is then returned as a result of calling pandas' `.read_sql_table()` method.  
 
-Once initialised, a SELECT * FROM table_name statement is given, which is then read as a sql_statement into a pandas DataFrame. 
-
-The DataFrame is then returned. 
-
-However, should the connection query fail due to an OperationalError, table will not be read, and an exception will be raised. 
+However, should the connection fail due to an `OperationalError`, table will not be read, and an exception will be raised. 
 
 ## Example Usage 
 
+Where `engine` is a `SQLAlchemy` Engine` object.
+ 
 ```
 extractor = DatabaseExtractor() 
 
 df = extractor.read_rds_table(
-"test_table", "config.yaml"
+"test_table", engine
 )
 ```
 
